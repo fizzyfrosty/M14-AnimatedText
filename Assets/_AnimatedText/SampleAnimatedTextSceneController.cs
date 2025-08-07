@@ -29,7 +29,7 @@ public class SampleAnimatedTextSceneController : MonoBehaviour
         popupMenus.DisableAllPopupMenus();
 
         SetupTestButton();
-        SetupTextAnimator();
+        // SetupTextAnimatorWhenCompleted();
     }
 
     AnimatedTextManager GetTextManager()
@@ -51,20 +51,28 @@ public class SampleAnimatedTextSceneController : MonoBehaviour
         return text;
     }
 
-    void SetupTextAnimator()
+    void SetupTextAnimatorWhenCompleted()
     {
         GetTextManager().OnPlayerTouchedScreenWhenFinished += () =>
         {
-            // typewriter.StartDisappearingText();
-            GetTextManager().ShowText("");
-            GetTextManager().ClearTypewriter();
+            OnAnimatedTextTouchedWhenCompleted();    
         };
+    }
+
+    void OnAnimatedTextTouchedWhenCompleted()
+    {
+        // typewriter.StartDisappearingText();
+        GetTextManager().ShowText("");
+        GetTextManager().ClearTypewriter();
     }
 
     void ShowAnimatedText()
     {
         GetTextManager().SetTypewriter(typewriter);
-        GetTextManager().ShowText(GetText());
+        GetTextManager().ShowText(GetText(), onTouchedWhenCompleted: () =>
+        {
+            OnAnimatedTextTouchedWhenCompleted();
+        });
     }
 
     void SetupTestButton()
