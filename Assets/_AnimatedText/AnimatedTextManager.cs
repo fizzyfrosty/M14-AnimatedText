@@ -27,6 +27,7 @@ public class AnimatedTextManager : MonoBehaviour, ScreenInputDelegate
     public event Action OnPlayerTouchedScreenWhenFinished;
     public event Action OnDidFinishShowingText;
 
+    Action onFinishedShowingText;
     Action onTouchedWhenCompleted;
 
 
@@ -79,8 +80,9 @@ public class AnimatedTextManager : MonoBehaviour, ScreenInputDelegate
         GetInput().SetDependencies(inputDelegate: this); // set up the input
     }
 
-    public void ShowText(string textToShow, Action onTouchedWhenCompleted = null)
+    public void ShowText(string textToShow, Action onFinishedShowingText = null, Action onTouchedWhenCompleted = null)
     {
+        this.onFinishedShowingText = onFinishedShowingText;
         this.onTouchedWhenCompleted = onTouchedWhenCompleted;
         GetCurrentTypewriter().ShowText(textToShow);
         SetTypingState(AnimatedTextManagerState.ShowingText);
@@ -123,6 +125,11 @@ public class AnimatedTextManager : MonoBehaviour, ScreenInputDelegate
         if (OnDidFinishShowingText != null)
         {
             OnDidFinishShowingText();
+        }
+
+        if (onFinishedShowingText != null)
+        {
+            onFinishedShowingText();
         }
     }
 

@@ -69,10 +69,14 @@ public class SampleAnimatedTextSceneController : MonoBehaviour
     void ShowAnimatedText()
     {
         GetTextManager().SetTypewriter(typewriter);
-        GetTextManager().ShowText(GetText(), onTouchedWhenCompleted: () =>
-        {
-            OnAnimatedTextTouchedWhenCompleted();
-        });
+        GetTextManager().ShowText(GetText(), onFinishedShowingText: () =>
+            {
+                Debug.Log("Finished showing text. Can display buttons or whatnot.");
+            },
+        onTouchedWhenCompleted: () =>
+            {
+                OnAnimatedTextTouchedWhenCompleted();
+            });
     }
 
     void SetupTestButton()
