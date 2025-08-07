@@ -1,0 +1,17 @@
+{
+    "name": "_TouchInputAssembly",
+    "rootNamespace": "",
+    "references": [
+        "GUID:dcee66fe152b4405c899ce2001d8418f",
+        "GUID:279cb21cc34bc443e90d9e7a91f3a7d3"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

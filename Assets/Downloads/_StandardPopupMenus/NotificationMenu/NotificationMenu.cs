@@ -8,22 +8,24 @@ using JFoundation;
 
 public class NotificationMenu : MonoBehaviour
 {
-    [Header("Required Variables")]
-    public Button backgroundButton;
-    public TMP_Text messageTitle;
+    [Header("Required Variables")]    
     public TMP_Text messageText;
     public Button okButton;
     public TMP_Text okButtonText;
     MenuAnimations _menuAnimations;
 
+    [Header("Optional Variables")]
+    public TMP_Text messageTitle;
+    public Button backgroundButton;
+
     Action okAction;
 
     void Awake()
     {
-        DependencyLoader.DependencyCheck<TMP_Text>(dependency: messageTitle, this, gameObject, debugger:null);
+        //DependencyLoader.DependencyCheck<TMP_Text>(dependency: messageTitle, this, gameObject, debugger:null);
         DependencyLoader.DependencyCheck<TMP_Text>(dependency: messageText, this, gameObject, debugger:null);
         DependencyLoader.DependencyCheck<Button>(dependency: okButton, this, gameObject, debugger:null);
-        DependencyLoader.DependencyCheck<Button>(dependency: backgroundButton, this, gameObject, debugger:null);
+        //DependencyLoader.DependencyCheck<Button>(dependency: backgroundButton, this, gameObject, debugger:null);
         DependencyLoader.DependencyCheck<TMP_Text>(dependency: okButtonText, this, gameObject, debugger:null);
     }
 
@@ -76,7 +78,10 @@ public class NotificationMenu : MonoBehaviour
 
     private void SetMessageTitle(string title)
     {
-        this.messageTitle.text = title;
+        if (this.messageTitle)
+        {
+            this.messageTitle.text = title;
+        }
     }
 
     private void SetMessageText(string message)
@@ -91,16 +96,19 @@ public class NotificationMenu : MonoBehaviour
 
     private void SetButtonActions()
     {
-        backgroundButton.onClick.RemoveAllListeners();
-        backgroundButton.onClick.AddListener( () => 
+        if (backgroundButton)
         {
-            if (okAction != null)
+            backgroundButton.onClick.RemoveAllListeners();
+            backgroundButton.onClick.AddListener( () => 
             {
-                okAction();
-            }
+                if (okAction != null)
+                {
+                    okAction();
+                }
 
-            DisableAllButtons();
-        });
+                DisableAllButtons();
+            });
+        }
 
         okButton.onClick.RemoveAllListeners();
         okButton.onClick.AddListener(() => {

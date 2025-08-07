@@ -1,8 +1,8 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
-#if !UNITY_INCLUDE_TESTS
+//#if !UNITY_INCLUDE_TESTS
 using TMPro;
-#endif
+//#endif
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -23,10 +23,10 @@ namespace JFoundation
 
         // Prefab Dependencies
         [Header("Required Variables")]
-        #if !UNITY_INCLUDE_TESTS
+        //#if !UNITY_INCLUDE_TESTS
         public Button debugButton;
         public TMP_Text debuggerButtonText;
-        #endif
+        //#endif
 
         [Header("Internal Variables - Required in Resources")]
         public DebuggerSettings debuggerSettings;

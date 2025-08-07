@@ -1,0 +1,20 @@
+{
+    "name": "_AnimatedTextAssembly",
+    "rootNamespace": "",
+    "references": [
+        "GUID:6055be8ebefd69e48b49212b09b47b2f",
+        "GUID:dcee66fe152b4405c899ce2001d8418f",
+        "GUID:288a1b117258c480f9cc7613d407eec6",
+        "GUID:1e113d3b5d77bc04eab508251483e8ff",
+        "GUID:be565c4f14a1f4447b4ec0893f1d68ee"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

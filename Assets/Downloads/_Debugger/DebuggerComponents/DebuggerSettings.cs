@@ -10,6 +10,7 @@ public class DebuggerSettings : ScriptableObject
     public bool isScreenDebuggerEnabled = true;
 
     public bool shouldShowDebugButton = true;
+    public bool shouldButtonStartAsOn = true;
 
     public float yOffset;
     public int fontSize = 30;
